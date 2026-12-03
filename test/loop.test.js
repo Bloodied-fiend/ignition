@@ -38,7 +38,14 @@ test('Armed + release -> Idle, no metric', () => {
   assert.equal(r.rows[0].outcome, 'released');
   assert.equal(r.rows[0].latency_s, null);
   assert.equal(stateOf(r.rows[0], T + 1), 'idle');
-  assert.deepEqual(types(r), ['released']);
+  assert.deepEqual(types(r), ['released', 'cancel-pushes']);
+});
+
+test('Hold check Yes/No sets held while started', () => {
+  const s = run(open, { type: 'started' }, T + 5e3).rows[0];
+  assert.equal(run(s, { type: 'hold', yes: true }, T + 605e3).rows[0].held, true);
+  assert.equal(run(s, { type: 'hold', yes: false }, T + 605e3).rows[0].held, false);
+  assert.equal(stateOf(run(s, { type: 'hold', yes: true }, T + 605e3).rows[0], T + 605e3), 'started');
 });
 
 test('Launch + started -> Started, latency recorded', () => {

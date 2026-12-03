@@ -34,7 +34,7 @@ export function transition(last, ev, now) {
   }
 
   if (state === 'armed') {
-    if (ev.type === 'release') return out([{ ...last, outcome: 'released' }], [{ type: 'witness', event: 'released' }]);
+    if (ev.type === 'release') return out([{ ...last, outcome: 'released' }], [{ type: 'witness', event: 'released' }, { type: 'cancel-pushes' }]);
     if (ev.type === 'tick' && now >= last.window_open_at) return out([{ ...last, outcome: 'open' }], [{ type: 'schedule', push: 'ladder' }]);
     return out();
   }
@@ -69,5 +69,6 @@ export function transition(last, ev, now) {
   }
 
   if (state === 'started' && ev.type === 'done') return out([{ ...last, done_at: now }]);
+  if (state === 'started' && ev.type === 'hold') return out([{ ...last, held: !!ev.yes }]); // hold-check push answer
   return out();
 }

@@ -40,6 +40,9 @@
     transform-origin: bottom; z-index: 0; }
   #action { font-size: 64px; }
   #setup { position: fixed; inset: 0; background: var(--bg); z-index: 9; }
+  .step { display: none; } .step.on { display: flex; }
+  .row { display: flex; gap: 12px; }
+  input[type=time] { color-scheme: dark; font-size: 22px; }
 </style>
 </head>
 <body>
@@ -92,9 +95,28 @@
 </section>
 
 <section id="setup">
-  <div class="body">
+  <div class="body step" data-step="rule">
     <div class="big" style="font-size:32px" id="setupStarted"></div>
     <div class="muted" id="setupInstall"></div>
+    <button class="text-btn" style="align-self:flex-start;padding-left:0" id="recoverLink"></button>
+  </div>
+  <div class="body step" data-step="recover">
+    <input id="phrase" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <div class="body step" data-step="times">
+    <div class="muted" id="setupTimes"></div>
+    <label class="muted" id="anchorsLabel"></label>
+    <div class="row"><input type="time" step="900" id="a1"><input type="time" step="900" id="a2"><input type="time" step="900" id="a3"></div>
+    <label class="muted" id="quietLabel"></label>
+    <div class="row"><input type="time" step="900" id="qs"><input type="time" step="900" id="qe"></div>
+  </div>
+  <div class="body step" data-step="notify">
+    <div class="big" style="font-size:32px" id="notifyMsg"></div>
+    <button class="text-btn" style="align-self:flex-start;padding-left:0" id="againBtn"></button>
+  </div>
+  <div class="body step" data-step="phrase">
+    <div class="muted" id="setupPhrase"></div>
+    <div class="clock" style="font-size:24px;line-height:1.5;color:var(--fg);-webkit-user-select:text;user-select:text" id="phraseOut"></div>
   </div>
   <button class="primary" id="setupBtn"></button>
 </section>
