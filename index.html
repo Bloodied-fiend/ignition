@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ignition">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Ignition</title>
+<style>
+  :root { --bg: #0b0b0c; --fg: #f4f2ee; --dim: #8a8780; --line: #2a2926; --accent: #ff7a1a; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); overscroll-behavior: none; }
+  body { font: 18px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-user-select: none; user-select: none; }
+  section { position: fixed; inset: 0; display: none; flex-direction: column; height: 100dvh;
+    padding: env(safe-area-inset-top) 0 0; }
+  section.on { display: flex; }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 24px; position: relative; z-index: 1; }
+  .primary { height: 33dvh; flex: none; width: 100%; border: 0; background: var(--accent); color: #111;
+    font: 700 34px/1 inherit; letter-spacing: .02em; padding-bottom: env(safe-area-inset-bottom); position: relative; z-index: 1; }
+  .primary:disabled { background: var(--line); color: var(--dim); }
+  .primary:active:not(:disabled) { filter: brightness(.85); }
+  .text-btn { background: none; border: 0; color: var(--dim); font: 500 18px inherit; padding: 18px; }
+  input, select { width: 100%; background: transparent; color: var(--fg); border: 0; border-bottom: 1px solid var(--line);
+    font: 500 24px/1.2 inherit; padding: 12px 0; border-radius: 0; -webkit-appearance: none; appearance: none; -webkit-user-select: text; user-select: text; }
+  input:focus, select:focus { outline: none; border-bottom-color: var(--accent); }
+  input::placeholder { color: #55534e; }
+  select { color: var(--dim); font-size: 20px; }
+  .foot { display: flex; justify-content: space-between; color: var(--dim); font-size: 14px; padding: 0 24px 12px; position: relative; z-index: 1; }
+  .big { font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
+  .huge { font: 700 22vw/1 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .clock { font: 600 44px/1 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .muted { color: var(--dim); }
+  #fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: var(--accent); opacity: .14;
+    transform-origin: bottom; z-index: 0; }
+  #action { font-size: 64px; }
+  #setup { position: fixed; inset: 0; background: var(--bg); z-index: 9; }
+</style>
+</head>
+<body>
+
+<section id="idle">
+  <div class="body">
+    <input id="task" maxlength="60" autocomplete="off" enterkeyhint="next">
+    <input id="first" maxlength="60" autocomplete="off" enterkeyhint="done">
+    <select id="when"></select>
+  </div>
+  <div class="foot"><span></span><span id="modeName"></span></div>
+  <button class="primary" id="commitBtn" disabled></button>
+</section>
+
+<section id="armed">
+  <div class="body">
+    <div class="big" style="font-size:40px" id="armedTask"></div>
+    <div class="clock" id="armedIn"></div>
+  </div>
+  <button class="primary" id="releaseBtn"></button>
+</section>
+
+<section id="launch">
+  <div id="fill"></div>
+  <div class="body">
+    <div class="big" id="action"></div>
+    <div class="clock" id="countdown"></div>
+  </div>
+  <button class="primary" id="startedBtn"></button>
+</section>
+
+<section id="started">
+  <div class="body">
+    <div id="flash" class="huge"></div>
+    <div id="working">
+      <div class="big" style="font-size:36px" id="startedTask"></div>
+      <div class="clock muted" style="margin-top:16px" id="elapsed"></div>
+    </div>
+  </div>
+  <button class="primary" id="doneBtn"></button>
+</section>
+
+<section id="reentry">
+  <div class="body">
+    <div class="big" style="font-size:48px" id="reTitle"></div>
+    <div class="big muted" style="font-size:32px" id="reAction"></div>
+  </div>
+  <button class="text-btn" id="dropBtn"></button>
+  <button class="primary" id="goBtn"></button>
+</section>
+
+<section id="setup">
+  <div class="body">
+    <div class="big" style="font-size:32px" id="setupStarted"></div>
+    <div class="muted" id="setupInstall"></div>
+  </div>
+  <button class="primary" id="setupBtn"></button>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
